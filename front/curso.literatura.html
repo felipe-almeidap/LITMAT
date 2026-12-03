@@ -3,72 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do Curso de Literatura | LITMAT</title>
-    <link rel="stylesheet" href="style.css"> 
+    <title>Literatura: Análise e Interpretação para Vestibulares - LITMAT</title>
+    <script src="auth.js"></script>
+    <script>Auth.requireAuth();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="logo">LITMAT-CURSOS</div>
-        <button id="menu-toggle" class="menu-toggle">☰</button>
-        <nav class="main-nav" id="main-nav"> <ul>
-            <li><a href="cursos.html">NOSSOS CURSOS</a></li> 
-            <li><a href="index.html">INÍCIO</a></li> 
-            <li><a href="#" id="auth-link" class="btn-login">LOGIN</a></li>
-        </ul>
+
+    <header class="dashboard-header">
+        <div class="logo">LITMAT<span>.</span></div>
+        <nav>
+            <a href="cursos.html" class="btn btn-secondary">← Voltar aos cursos</a>
         </nav>
     </header>
-    
-    <main class="course-detail-main">
-    
-        <div class="course-header">
-            <h1>Literatura: Análise e Interpretação para Vestibulares </h1>
-            <p>O guia completo para dominar a leitura obrigatória e a análise de textos.</p>
+
+    <main class="dashboard-container">
+
+        <section class="course-hero">
+            <h1>Literatura: análise e interpretação para vestibulares</h1>
+            <p>O guia completo para dominar as leituras obrigatórias e a análise de textos.</p>
             <div class="course-meta">
-                <span>Professor: Augusto Rosa</span>
+                <span>Professor: a definir</span>
                 <span>Duração: 100 horas</span>
             </div>
+        </section>
+
+        <div class="course-card course-card--static course-block">
+            <h3>O que você vai aprender</h3>
+            <ul class="course-list">
+                <li>Análise detalhada das <strong>obras literárias obrigatórias</strong> da UFMS, UFGD e UEMS.</li>
+                <li>Contexto histórico e características de cada escola literária.</li>
+                <li>Técnicas de interpretação de texto para o ENEM e vestibulares.</li>
+            </ul>
         </div>
 
-        <div class="course-content">
-            
-            <div class="course-description">
-                <h2>O que você aprenderá:</h2>
-                <ul>
-                    <li>Análise detalhada das **Obras Literárias Obrigatórias** da UFMS, UFGD e UEMS.</li>
-                </ul>
-                <h3>Ementa Detalhada:</h3>
-            <div class="module-list">
-                    <h4>Módulo 1: Era Colonial e Romantismo (25h)</h4>
-                    <p>Contexto histórico, principais autores e aprofundamento nos textos da 1ª e 2ª geração romântica brasileira. Foco em obras regionais.</p>
-                    
-                    <h4>Módulo 2: Realismo e Parnasianismo (25h)</h4>
-                    <p>Análise da crítica social, oposição ao Romantismo, Machado de Assis e o estudo da poesia de época.</p>
+        <h2>Ementa detalhada</h2>
 
-                    <h4>Módulo 3: Pré-Modernismo e Modernismo (25h)</h4>
-                    <p>Semana de Arte Moderna, fases do Modernismo e estudo de autores contemporâneos importantes para as provas atuais.</p>
-                    
-                    <h4>Módulo 4: Literatura Contemporânea e Foco MS (25h)</h4>
-                    <p>Estudo dos principais poetas e prosadores atuais. Resolução de questões específicas do vestibular da UFMS e simulados ENEM.</p>
-                </div>
+        <div class="courses-grid course-block">
+            <div class="course-card course-card--static">
+                <h3>Módulo 1: Era Colonial e Romantismo (25h)</h3>
+                <p>Contexto histórico, principais autores e aprofundamento nos textos da 1ª e 2ª geração romântica brasileira. Foco em obras regionais.</p>
             </div>
-
-            <aside class="course-sidebar">
-                <h3>Pronto para começar?</h3>
-                <p>Domine o conteúdo obrigatório para sua aprovação. Clique abaixo para ver as opções de pacotes e preços.</p>
-                
-                <a href="cursos.html" class="btn btn-buy-course">VER PACOTES E COMPRAR</a>
-            </aside>
-            
+            <div class="course-card course-card--static">
+                <h3>Módulo 2: Realismo e Parnasianismo (25h)</h3>
+                <p>Crítica social, oposição ao Romantismo, Machado de Assis e o estudo da poesia da época.</p>
+            </div>
+            <div class="course-card course-card--static">
+                <h3>Módulo 3: Pré-Modernismo e Modernismo (25h)</h3>
+                <p>Semana de Arte Moderna, fases do Modernismo e autores importantes para as provas atuais.</p>
+            </div>
+            <div class="course-card course-card--static">
+                <h3>Módulo 4: Contemporânea e foco MS (25h)</h3>
+                <p>Principais poetas e prosadores atuais. Questões específicas do vestibular da UFMS e simulados do ENEM.</p>
+            </div>
         </div>
+
+        <div class="course-card course-card--static course-card--cta">
+            <h3>Pronto para começar?</h3>
+            <p>Domine o conteúdo obrigatório para a sua aprovação.</p>
+            <a href="#" class="btn btn-cta">Iniciar módulo 1</a>
+        </div>
+
     </main>
-    
-    <footer class="main-footer">
-        <p>&copy; LITMAT-CURSOS. Todos os direitos reservados.</p>
+
+    <footer class="site-footer">
+        &copy; 2026 LITMAT-CURSOS. Todos os direitos reservados.
     </footer>
 
-    <script src="script.js"></script> 
 </body>
 </html>

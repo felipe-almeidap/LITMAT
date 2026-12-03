@@ -3,46 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LITMAT - Cursos de Matemática e Literatura</title>
-    <link rel="stylesheet" href="style.css">
+    <title>LITMAT LMS - Criar Conta</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <header class="main-header">
-        <div class="logo">LITMAT-CURSOS</div>
-         
-        <button id="menu-toggle" class="menu-toggle">☰</button>
+<body class="auth-body">
 
-        <nav class="main-nav" id="main-nav"> <ul>
-                <li><a href="cursos.html">NOSSOS CURSOS</a></li>
-                <li><a href="login.html" class="btn-login">LOGIN</a></li>
-            </ul>
-        </nav>
-    </header>
-    
-    <main class="hero-section">
-        <h1>O seu futuro acadêmico começa aqui.</h1>
-        <p>Aulas de Matemática e Literatura focadas na sua aprovação.</p>
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Criar conta</h2>
+            <p>Preencha seus dados para se cadastrar</p>
+        </div>
 
-        <section class="course-catalogue">
-            <div class="course-card math-card">
-                <h2>MATEMÁTICA</h2>
-                <p>Domine do Cálculo à Lógica.</p>
-                <a href="curso.matematica.html" class="btn btn-explore">EXPLORAR CURSO</a>
+        <form id="register-form" novalidate>
+            <div class="input-group">
+                <label for="reg-nome">Nome completo</label>
+                <input type="text" id="reg-nome" placeholder="Digite seu nome" autocomplete="name" required>
             </div>
 
-            <div class="course-card literature-card">
-                <h2>LITERATURA</h2>
-                <p>Histórias que Moldam o Conhecimento.</p>
-                <a href="curso.literatura.html" class="btn btn-explore">EXPLORAR CURSO</a>
+            <div class="input-group">
+                <label for="reg-email">E-mail</label>
+                <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
             </div>
-        </section>
-    </main>
-    
-    <footer class="main-footer">
-        <p>&copy; LITMAT-CURSOS. Todos os direitos reservados.</p>
-    </footer>
+
+            <div class="input-group">
+                <label for="reg-senha">Senha (mínimo 8 caracteres)</label>
+                <input type="password" id="reg-senha" placeholder="********" minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="btn btn-cta">Cadastrar</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Já tem uma conta? <a href="login.html" class="auth-link font-bold">Faça login</a></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

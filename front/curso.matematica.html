@@ -3,75 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do Curso | LITMAT</title>
-    <link rel="stylesheet" href="style.css"> <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>Matemática: Base Sólida para ENEM e Vestibulares - LITMAT</title>
+    <script src="auth.js"></script>
+    <script>Auth.requireAuth();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="logo">LITMAT-CURSOS</div>
-        <button id="menu-toggle" class="menu-toggle">☰</button>
-        <nav class="main-nav" id="main-nav"> <ul>
-            <li><a href="index.html">INÍCIO</a></li> <li><a href="#" id="auth-link" class="btn-login">LOGIN</a></li>
-        </ul>
+
+    <header class="dashboard-header">
+        <div class="logo">LITMAT<span>.</span></div>
+        <nav>
+            <a href="cursos.html" class="btn btn-secondary">← Voltar aos cursos</a>
         </nav>
     </header>
-    
-   <main class="course-detail-main">
 
-   <main class="course-detail-main math-theme"> 
-    
-    <div class="course-header">
-        <h1>Matemática: Dominando o Cálculo e a Lógica</h1>
-        <p>O curso mais completo para Enem e Vestibulares.</p>
-        <div class="course-meta">
-            <span>Professor: Luis Henique Pasqualotto</span>
-            <span>Duração: 120 horas</span>
-        </div>
-    </div>
+    <main class="dashboard-container">
 
-    <div class="course-content">
-        
-        <div class="course-description">
-            <h2>O que você aprenderá:</h2>
-            <ul>
-                <li>Cálculo Diferencial e Integral do Básico ao Avançado.</li>
-                <li>Álgebra Linear aplicada em problemas reais.</li>
-                <li>Análise de dados e Estatística para tomada de decisão.</li>
-                <li>Resolução de problemas de Raciocínio Lógico.</li>
+        <section class="course-hero">
+            <h1>Matemática: base sólida para ENEM e vestibulares</h1>
+            <p>Do básico ao avançado do Ensino Médio, com foco em raciocínio lógico e resolução de questões de prova.</p>
+            <div class="course-meta">
+                <span>Professor: a definir</span>
+                <span>Duração: 120 horas</span>
+            </div>
+        </section>
+
+        <div class="course-card course-card--static course-block">
+            <h3>O que você vai aprender</h3>
+            <ul class="course-list">
+                <li>Funções, equações e inequações, com aplicações do dia a dia.</li>
+                <li>Geometria plana, espacial e analítica.</li>
+                <li>Probabilidade, estatística e leitura de gráficos e tabelas.</li>
+                <li>Resolução estruturada de problemas de raciocínio lógico.</li>
             </ul>
-            
-            <h3>Ementa Detalhada:</h3>
-            
-            <div class="module-list">
-                <h4>Módulo 1: Fundamentos de Cálculo (30h)</h4>
-                <p>Limites, Derivadas e a Regra da Cadeia. Aplicações práticas na otimização de funções e taxas de variação.</p>
-                
-                <h4>Módulo 2: Integrais e Séries (30h)</h4>
-                <p>Integrais definidas e indefinidas, o Teorema Fundamental do Cálculo, e introdução às Séries de Taylor.</p>
+        </div>
 
-                <h4>Módulo 3: Álgebra e Geometria (30h)</h4>
-                <p>Vetores, matrizes, transformações lineares e fundamentos de Geometria Analítica.</p>
-                
-                <h4>Módulo 4: Probabilidade e Estatística (30h)</h4>
-                <p>Distribuições de probabilidade, inferência estatística e testes de hipóteses.</p>
+        <h2>Ementa detalhada</h2>
+
+        <div class="courses-grid course-block">
+            <div class="course-card course-card--static">
+                <h3>Módulo 1: Álgebra e funções (30h)</h3>
+                <p>Conjuntos, funções afim, quadrática, exponencial e logarítmica, com gráficos e problemas aplicados.</p>
+            </div>
+            <div class="course-card course-card--static">
+                <h3>Módulo 2: Geometria (30h)</h3>
+                <p>Áreas, volumes, trigonometria e geometria analítica: pontos, retas e circunferências.</p>
+            </div>
+            <div class="course-card course-card--static">
+                <h3>Módulo 3: Probabilidade e estatística (30h)</h3>
+                <p>Análise combinatória, probabilidade, média, mediana, desvio padrão e interpretação de dados.</p>
+            </div>
+            <div class="course-card course-card--static">
+                <h3>Módulo 4: Raciocínio lógico e simulados (30h)</h3>
+                <p>Matrizes e sistemas lineares, lógica proposicional e simulados no estilo ENEM.</p>
             </div>
         </div>
 
-        <aside class="course-sidebar">
+        <div class="course-card course-card--static course-card--cta">
             <h3>Pronto para começar?</h3>
-            <p>Domine o conteúdo avançado com aulas exclusivas. Clique abaixo para ver as opções de pacotes e preços .</p>
-            
-            <a href="cursos.html" class="btn btn-buy-course">VER PACOTES E COMPRAR</a>
-        </aside>
-        
-    </div>
-</main>
-    
-    <footer class="main-footer">
-        <p>&copy; LITMAT-CURSOS. Todos os direitos reservados.</p>
+            <p>Estude com videoaulas e listas comentadas.</p>
+            <a href="#" class="btn btn-cta">Iniciar módulo 1</a>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        &copy; 2026 LITMAT-CURSOS. Todos os direitos reservados.
     </footer>
 
-    <script src="script.js"></script> </body>
+</body>
 </html>

@@ -1,199 +1,91 @@
-const loginForm = document.getElementById('loginForm');
-const registerForm = document.getElementById('registerForm');
-const showRegisterLink = document.getElementById('showRegister');
-const showLoginLink = document.getElementById('showLogin');
-const API_URL_LOGIN = 'http://127.0.0.1:8000/api/auth/login/';
-const API_URL_REGISTER = 'http://127.0.0.1:8000/api/auth/register/'; 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD = 8;
 
-function displayError(elementId, message) {
-    const el = document.getElementById(elementId);
-    if (el) {
-        el.textContent = message;
-    }
-}
+const clearError = (form) => form.querySelector(".form-error")?.remove();
 
-function clearLoginErrors() {
-    displayError('error-login-email', '');
-    displayError('error-login-password', '');
-}
+const showError = (form, message) => {
+  clearError(form);
+  const el = document.createElement("p");
+  el.className = "form-error";
+  el.setAttribute("role", "alert");
+  el.textContent = message;
+  form.prepend(el);
+};
 
-function clearRegisterErrors() {
-    displayError('error-register-name', '');
-    displayError('error-register-email', '');
-    displayError('error-register-password', '');
-    displayError('error-register-confirm_password', '');
-}
+const CONFLICT_MSG =
+  "Esta conta foi acessada em dois lugares ao mesmo tempo. Por segurança, os dois acessos foram encerrados. Entre novamente.";
 
-showRegisterLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    loginForm.classList.add('hidden');
-    registerForm.classList.remove('hidden');
-});
+const CRYPTO_ERROR =
+  "Seu navegador bloqueou a criptografia. Abra o site por HTTPS ou localhost.";
 
-showLoginLink.addEventListener('click', (event) => {
-    event.preventDefault();
-    loginForm.classList.remove('hidden');
-    registerForm.classList.add('hidden');
-});
+document.addEventListener("DOMContentLoaded", () => {
+  const registerForm = document.getElementById("register-form");
+  const loginForm = document.getElementById("login-form");
 
-loginForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  if ((registerForm || loginForm) && Auth.getSessionUser()) {
+    location.replace("cursos.html");
+    return;
+  }
 
-    clearLoginErrors();
-    let isValid = true;
+  if (loginForm && new URLSearchParams(location.search).get("motivo") === "conflito") {
+    showError(loginForm, CONFLICT_MSG);
+  }
 
-    const formData = new FormData(loginForm);
-    const email = formData.get('email').trim();
-    const password = formData.get('password');
+  registerForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearError(registerForm);
 
-    if (!email) {
-        displayError('error-login-email', 'O campo E-mail não pode ficar vazio.');
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        displayError('error-login-email', 'E-mail inválido. Verifique o formato.');
-        isValid = false;
-    }
+    const nome = registerForm.querySelector("#reg-nome").value.trim();
+    const email = Auth.normalizeEmail(registerForm.querySelector("#reg-email").value);
+    const senha = registerForm.querySelector("#reg-senha").value; // sem trim
 
-    if (!password) {
-        displayError('error-login-password', 'O campo Senha não pode ficar vazio.');
-        isValid = false;
-    }
+    if (!nome || !email || !senha) return showError(registerForm, "Preencha todos os campos.");
+    if (!EMAIL_RE.test(email)) return showError(registerForm, "Digite um e-mail válido.");
+    if (senha.length < MIN_PASSWORD)
+      return showError(registerForm, `A senha precisa ter ao menos ${MIN_PASSWORD} caracteres.`);
 
-    if (!isValid) return;
-
-    const submitBtn = loginForm.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Enviando...';
+    const users = Auth.readUsers();
+    if (users[email]) return showError(registerForm, "Este e-mail já está cadastrado. Faça login.");
 
     try {
-        const response = await fetch(API_URL_LOGIN, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            const userType = data.user.tipo;
-
-            if (userType === 'admin') {
-                window.location.href = '/dashboard/admin.html';
-            } else if (userType === 'professor') {
-                window.location.href = '/dashboard/professor.html';
-            } else {
-                window.location.href = '/dashboard/aluno.html';
-            }
-        } else {
-            if (data.detail) {
-                displayError('error-login-password', 'Credenciais inválidas. Verifique e-mail e senha.');
-            } else if (data.email) {
-                displayError('error-login-email', data.email[0]);
-            }
-        }
-    } catch (error) {
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Entrar';
+      const salt = Auth.newSalt();
+      const hash = await Auth.hashPassword(senha, salt);
+      users[email] = { nome, salt, hash };
+      Auth.writeUsers(users);
+      Auth.startSession(email);
+      location.href = "cursos.html";
+    } catch {
+      showError(registerForm, CRYPTO_ERROR);
     }
-});
+  });
 
-registerForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  loginForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearError(loginForm);
 
-    clearRegisterErrors();
-    let isValid = true;
+    const email = Auth.normalizeEmail(loginForm.querySelector("#login-email").value);
+    const senha = loginForm.querySelector("#login-senha").value;
 
-    const formData = new FormData(registerForm);
-    const name = formData.get('name').trim();
-    const email = formData.get('email').trim();
-    const password = formData.get('password');
-    const confirmPassword = formData.get('confirm_password');
+    if (!email || !senha) return showError(loginForm, "Preencha e-mail e senha.");
 
-    if (!name) {
-        displayError('error-register-name', 'O campo Nome não pode ficar vazio.');
-        isValid = false;
+    const wait = Auth.lockRemaining(email);
+    if (wait > 0) {
+      const min = Math.ceil(wait / 60000);
+      return showError(loginForm, `Muitas tentativas. Tente de novo em ${min} min.`);
     }
 
-    if (!email) {
-        displayError('error-register-email', 'O campo E-mail não pode ficar vazio.');
-        isValid = false;
-    } else if (!emailRegex.test(email)) {
-        displayError('error-register-email', 'E-mail inválido. Verifique o formato.');
-        isValid = false;
-    }
-
-    if (!password) {
-        displayError('error-register-password', 'O campo Senha não pode ficar vazio.');
-        isValid = false;
-    }
-
-    if (!confirmPassword) {
-        displayError('error-register-confirm_password', 'Confirme a senha.');
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        displayError('error-register-confirm_password', 'As senhas não coincidem.');
-        isValid = false;
-    }
-
-    if (!isValid) return;
-
-    const submitBtn = registerForm.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Cadastrando...';
-
+    const user = Auth.readUsers()[email];
     try {
-        const response = await fetch(API_URL_REGISTER, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            showLoginLink.click();
-            registerForm.reset();
-        } else {
-            if (data.detail) {
-                displayError('error-register-email', data.detail);
-            }
-            if (data.email) {
-                displayError('error-register-email', data.email[0]);
-            }
-            if (data.name) {
-                displayError('error-register-name', data.name[0]);
-            }
-            if (data.password) {
-                displayError('error-register-password', data.password[0]);
-            }
-        }
-    } catch (error) {
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Cadastrar';
+      const hash = user ? await Auth.hashPassword(senha, user.salt) : null;
+      if (!user || hash !== user.hash) {
+        Auth.registerFailure(email);
+        return showError(loginForm, "E-mail ou senha incorretos.");
+      }
+      Auth.clearFailures(email);
+      if (!Auth.startSession(email).ok) return showError(loginForm, CONFLICT_MSG);
+      location.href = "cursos.html";
+    } catch {
+      showError(loginForm, CRYPTO_ERROR);
     }
-});
-const menuToggle = document.getElementById('menu-toggle');
-const mainNav = document.getElementById('main-nav');
-
-menuToggle.addEventListener('click', () => {
-    mainNav.classList.toggle('open')
-
-    if(mainNav.classList.contains('open')) {
-       menuToggle.textContent = 'X';
-       document.body.style.overflow = 'hidden';
-    } else  {
-        menuToggle.textContent = '☰';
-        document.body.style.overflow = '';
-    }
-});
- 
-mainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.textContent = '☰';
-        document.body.style.overflow = '';
-    });
+  });
 });

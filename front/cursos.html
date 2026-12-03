@@ -3,74 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossos Cursos e Pacotes | LITMAT</title>
-    <link rel="stylesheet" href="style.css"> 
+    <title>Meus Cursos - LITMAT</title>
+    <script src="auth.js"></script>
+    <script>Auth.requireAuth();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="logo">LITMAT-CURSOS</div>
-        <button id="menu-toggle" class="menu-toggle">☰</button>
-        <nav class="main-nav" id="main-nav"> <ul>
-            <li><a href="cursos.html">NOSSOS CURSOS</a></li> <li><a href="index.html">INÍCIO</a></li>
-            <li><a href="#" id="auth-link" class="btn-login">LOGIN</a></li>
-        </ul>
-        </nav>
+
+    <header class="dashboard-header">
+        <div class="logo">LITMAT<span>.</span></div>
+        <div class="user-info">
+            <span>Bem-vindo(a), <strong id="user-name">Aluno</strong>!</span>
+            <button id="btn-logout" class="btn btn-secondary" type="button">Sair</button>
+        </div>
     </header>
-    
-    <main>
-        <section class="packages-section">
-            <h1>Escolha seu Plano de Estudos</h1>
-            <div class="package-grid">
-                
-                <div class="package-card">
-                    <h2>Matemática Completa</h2>
-                    <p class="price">R$ 497,00</p>
-                    <p>Acesso vitalício ao curso de Matemática.</p>
-                    <ul>
-                        <li>✓ 120h de Conteúdo</li>
-                        <li>✓ Foco em Cálculo e Álgebra</li>
-                        <li>✓ Suporte 24h via Fórum</li>
-                        <li>✓ Certificado de Conclusão</li>
-                    </ul>
-                    <a href="#" class="btn btn-cta">ASSINAR</a>
-                </div>
 
-                <div class="package-card">
-                    <h2>Literatura Essencial</h2>
-                    <p class="price">R$ 397,00</p>
-                    <p>Acesso vitalício ao curso de Literatura.</p>
-                    <ul>
-                        <li>✓ 100h de Conteúdo</li>
-                        <li>✓ História e Análise Literária</li>
-                        <li>✓ Suporte 24h via Fórum</li>
-                        <li>✓ Certificado de Conclusão</li>
-                    </ul>
-                    <a href="#" class="btn btn-cta">ASSINAR</a>
-                </div>
+    <main class="dashboard-container">
+        <h2>Seus cursos em andamento</h2>
 
-                <div class="package-card">
-                    <h2>LITMAT TOTAL</h2>
-                    <p class="price">R$ 697,00</p>
-                    <p>Acesso completo aos dois cursos e conteúdo extra.</p>
-                    <ul>
-                        <li>✓ TODOS os Módulos de Matemática</li>
-                        <li>✓ TODOS os Módulos de Literatura</li>
-                        <li>✓ Materiais Exclusivos para ENEM/Vestibulares</li>
-                        <li>✓ Acesso Vitalício e Suporte Prioritário</li>
-                    </ul>
-                    <a href="#" class="btn btn-cta">COMPRA TOTAL</a>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div>
+                    <h3>Literatura</h3>
+                    <p>Análise de obras clássicas, interpretação de texto e repertório cultural.</p>
                 </div>
+                <a href="curso-literatura.html" class="btn btn-cta">Acessar curso</a>
             </div>
-        </section>
-    </main>
-    
-    <footer class="main-footer">
-        <p>&copy; LITMAT-CURSOS. Todos os direitos reservados.</p>
-    </footer>
 
-    <script src="script.js"></script> 
+            <div class="course-card">
+                <div>
+                    <h3>Matemática</h3>
+                    <p>Fundamentos de álgebra, geometria e resolução de problemas práticos.</p>
+                </div>
+                <a href="curso-matematica.html" class="btn btn-cta">Acessar curso</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="cursos.js"></script>
 </body>
 </html>
