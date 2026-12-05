@@ -6,8 +6,8 @@ const Auth = (() => {
 
   const MAX_ATTEMPTS = 5;
   const LOCK_MS = 5 * 60 * 1000;
-  const HEARTBEAT_MS = 50000;  
-  const ALIVE_MS = 120000;  
+  const HEARTBEAT_MS = 60000;  
+  const ALIVE_MS = 180000;  
 
   const readJSON = (storage, key, fallback) => {
     try {
