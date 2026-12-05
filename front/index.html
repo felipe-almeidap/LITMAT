@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme.js"></script>
     <title>LITMAT LMS - Criar Conta</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,12 +12,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-body">
-
+  
+    <button type="button" class="theme-toggle theme-toggle--floating" data-theme-toggle aria-label="Alternar entre tema claro e escuro"></button>
+    
     <div class="auth-card">
+        <div id="auth-main">
         <div class="auth-header">
             <h2>Criar conta</h2>
             <p>Preencha seus dados para se cadastrar</p>
         </div>
+        </div>
+
+        
 
         <form id="register-form" novalidate>
             <div class="input-group">
@@ -40,6 +47,26 @@
         <div class="auth-footer">
             <p>Já tem uma conta? <a href="login.html" class="auth-link font-bold">Faça login</a></p>
         </div>
+    </div>
+
+    <div id="recovery-panel" class="hidden">
+            <div class="auth-header">
+                <h2>Conta Criada</h2>
+                <p>Guarde seu código de recuperação</p>
+            </div>
+            <p  class="recovery-help">
+                Este código é a <strong>única forma</strong> de redefinir sua senha caso você a esqueça.
+                Ele aparece <strong>apenas agora</strong>. Anote-o em um lugar seguro.
+            </p>
+             <code id="recovery-code" class="recovery-code"></code>
+             <button type="button" id="btn-copy-code" class="btn btn-secondary">Copiar código</button>
+              <label class="checkbox-row">
+                <input type="checkbox" id="recovery-ack">
+                <span>Anotei meu código em um lugar seguro</span>
+              </label>
+              <button type="button" id="btn-continue" class="btn btn-cta" data-next="cursos.html" disabled>Continuar</button>
+        </div>
+    
     </div>
 
     <script src="auth.js"></script>

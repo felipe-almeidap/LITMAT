@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme.js"></script>
     <title>LITMAT LMS - Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="auth-body">
+
+    <button type="button" class="theme-toggle theme-toggle--floating" data-theme-toggle aria-label="Alternar entre tema claro e escuro"></button>
 
     <div class="auth-card">
         <div class="auth-header">
@@ -33,6 +36,7 @@
         </form>
 
         <div class="auth-footer">
+            <a href="recuperar.html" class="auth-link">Esqueceu a senha?</a>
             <p>Não tem conta? <a href="index.html" class="auth-link font-bold">Cadastre-se</a></p>
         </div>
     </div>

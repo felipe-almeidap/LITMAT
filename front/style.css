@@ -1,16 +1,36 @@
 :root {
-    --bg-main: #F4F6F8;         
-    --bg-card: #FFFFFF;         
-    --border-color: #E2E8F0;    
-    
-    --text-main: #1E293B;  
-    --text-muted: #64748B;  
+--accent-mint: #0FFCBE;
+--accent-mint-hover: #0CC998;
 
-    --primary: #106EBE;         
-    --primary-hover: #0D5A9E;
+--bg-input-focus: #FFFFFF;
+--hover-tint: rgba(16, 110, 190, 0.06);
+--cta-grad-end: #EAF3FB;
 
-    --accent-mint: #0FFCBE;
-    --accent-mint-hover: #0CC998;
+--error-text: #B91C1C;
+--error-bg: #FEF2F2;
+--error-border: #FECACA;
+
+ color-scheme: light;
+ }
+
+:root[data-theme="dark"] {
+--bg-main: #0F172A;
+--bg-card: #1E293B;
+--border-color: #334155;
+
+--text-main: #E2E8F0;
+--text-muted: #94A3B8;
+--primary: #5BA8E8;
+--primary-hover: #7DBCF0;
+
+--bg-input-focus: #1E293B;
+--hover-tint: rgba(91, 168, 232, 0.12);
+--cta-grad-end: #16263F;
+--error-text: #FCA5A5;
+--error-bg: #2A1215;
+--error-border: #7F1D1D;
+
+color-scheme: dark;
 }
 
 * {
@@ -95,7 +115,7 @@ body {
 
 .input-group input:focus {
     border-color: var(--primary);
-    background-color: #FFFFFF;
+    background-color: var(--bg-input-focus);
 }
 
 .auth-footer {
@@ -275,7 +295,7 @@ body {
 }
 
 .btn-secondary:hover {
-    background-color: rgba(16, 110, 190, 0.06);
+    background-color: var(--hover-tint);
 }
 
 .hidden {
@@ -288,9 +308,9 @@ body {
 }
 
 .form-error {
-    color: #B91C1C;
-    background-color: #FEF2F2;
-    border: 1px solid #FECACA;
+    color: var(--error-text);
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
     border-radius: 6px;
     padding: 10px 12px;
     font-size: 13px;
@@ -355,7 +375,7 @@ body {
 .course-card--cta {
     align-items: center;
     text-align: center;
-    background: linear-gradient(135deg, var(--bg-card), #EAF3FB);
+    background: linear-gradient(135deg, var(--bg-card), var(--cta-grad-end));
 }
 
 .course-card--cta .btn {
@@ -371,7 +391,6 @@ body {
     border-top: 1px solid var(--border-color);
 }
 
-/* Mobile */
 @media (max-width: 640px) {
     .dashboard-header {
         padding: 16px 20px;
@@ -394,4 +413,90 @@ body {
     .courses-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+
+.theme-toggle::before {
+    content: "🌙";
+}
+
+:root[data-theme="dark"] .theme-toggle::before {
+    content: "☀️";
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+}
+
+.theme-toggle--floating {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-note {
+    font-size: 12px;
+}
+
+.recovery-help {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.recovery-code {
+    display: block;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 16px 12px;
+    margin-bottom: 12px;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    border: 1px dashed var(--primary);
+    border-radius: 6px;
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+#recovery-panel .btn-secondary {
+    margin-bottom: 16px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

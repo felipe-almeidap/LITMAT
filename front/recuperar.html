@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="theme.js"></script>
+    <title>LITMAT LMS - Recuperar senha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <button type="button" class="theme-toggle theme-toggle--floating" data-theme-toggle aria-label="Alternar entre tema claro e escuro"></button>
+
+    <div class="auth-card">
+
+        <div id="auth-main">
+            <div class="auth-header">
+                <h2>Recuperar senha</h2>
+                <p>Use o código de recuperação que você recebeu no cadastro</p>
+            </div>
+
+            <form id="recover-form" novalidate>
+                <div class="input-group">
+                    <label for="rec-email">E-mail</label>
+                    <input type="email" id="rec-email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="rec-codigo">Código de recuperação</label>
+                    <input type="text" id="rec-codigo" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="rec-senha">Nova senha (mínimo 8 caracteres)</label>
+                    <input type="password" id="rec-senha" placeholder="********" minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="rec-senha2">Repita a nova senha</label>
+                    <input type="password" id="rec-senha2" placeholder="********" minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-cta">Redefinir senha</button>
+            </form>
+
+            <div class="auth-footer">
+                <p class="auth-note">Contas criadas antes do código de recuperação não podem ser recuperadas por aqui.</p>
+                <p>Lembrou a senha? <a href="login.html" class="auth-link font-bold">Voltar ao login</a></p>
+            </div>
+        </div>
+
+        <div id="recovery-panel" class="hidden">
+            <div class="auth-header">
+                <h2>Senha alterada!</h2>
+                <p>Guarde seu novo código de recuperação</p>
+            </div>
+            <p class="recovery-help">
+                O código anterior <strong>deixou de valer</strong>. Este é o novo e aparece
+                <strong>apenas agora</strong>. Anote-o em um lugar seguro.
+            </p>
+            <code id="recovery-code" class="recovery-code"></code>
+            <button type="button" id="btn-copy-code" class="btn btn-secondary">Copiar código</button>
+            <label class="checkbox-row">
+                <input type="checkbox" id="recovery-ack">
+                <span>Anotei meu novo código em um lugar seguro</span>
+            </label>
+            <button type="button" id="btn-continue" class="btn btn-cta" data-next="login.html" disabled>Ir para o login</button>
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
