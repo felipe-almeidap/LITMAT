@@ -34,7 +34,7 @@ const CONFIG = {
       professor: "a definir",
       horas: 120,
       aprender: [
-        "Análise detalhada das <strong>obras literárias obrigatórias da UFMS, UFGD e UEMS.",
+        "Análise detalhada das obras literárias obrigatórias da UFMS, UFGD e UEMS.",
         "Contexto histórico e características de cada escola literária.",
         "Técnicas de interpretação de texto para o ENEM e vestibulares.",
       ],
