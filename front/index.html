@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tema.css">
 </head>
 <body class="auth-body">
   
@@ -17,56 +17,52 @@
     
     <div class="auth-card">
         <div id="auth-main">
-        <div class="auth-header">
-            <h2>Criar conta</h2>
-            <p>Preencha seus dados para se cadastrar</p>
-        </div>
-        </div>
-
-        
-
-        <form id="register-form" novalidate>
-            <div class="input-group">
-                <label for="reg-nome">Nome completo</label>
-                <input type="text" id="reg-nome" placeholder="Digite seu nome" autocomplete="name" required>
+            <div class="auth-header">
+                <h2>Criar conta</h2>
+                <p>Preencha seus dados para se cadastrar</p>
             </div>
 
-            <div class="input-group">
-                <label for="reg-email">E-mail</label>
-                <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+            <form id="register-form" novalidate>
+                <div class="input-group">
+                    <label for="reg-nome">Nome completo</label>
+                    <input type="text" id="reg-nome" placeholder="Digite seu nome" autocomplete="name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-email">E-mail</label>
+                    <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="reg-senha">Senha (mínimo 8 caracteres)</label>
+                    <input type="password" id="reg-senha" placeholder="********" minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-cta">Cadastrar</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Já tem uma conta? <a href="login.html" class="auth-link font-bold">Faça login</a></p>
             </div>
-
-            <div class="input-group">
-                <label for="reg-senha">Senha (mínimo 8 caracteres)</label>
-                <input type="password" id="reg-senha" placeholder="********" minlength="8" autocomplete="new-password" required>
-            </div>
-
-            <button type="submit" class="btn btn-cta">Cadastrar</button>
-        </form>
-
-        <div class="auth-footer">
-            <p>Já tem uma conta? <a href="login.html" class="auth-link font-bold">Faça login</a></p>
         </div>
-    </div>
 
-    <div id="recovery-panel" class="hidden">
+        <div id="recovery-panel" class="hidden">
             <div class="auth-header">
                 <h2>Conta Criada</h2>
                 <p>Guarde seu código de recuperação</p>
             </div>
-            <p  class="recovery-help">
+            <p class="recovery-help">
                 Este código é a <strong>única forma</strong> de redefinir sua senha caso você a esqueça.
                 Ele aparece <strong>apenas agora</strong>. Anote-o em um lugar seguro.
             </p>
-             <code id="recovery-code" class="recovery-code"></code>
-             <button type="button" id="btn-copy-code" class="btn btn-secondary">Copiar código</button>
-              <label class="checkbox-row">
+            <code id="recovery-code" class="recovery-code"></code>
+            <button type="button" id="btn-copy-code" class="btn btn-secondary">Copiar código</button>
+            <label class="checkbox-row">
                 <input type="checkbox" id="recovery-ack">
                 <span>Anotei meu código em um lugar seguro</span>
-              </label>
-              <button type="button" id="btn-continue" class="btn btn-cta" data-next="cursos.html" disabled>Continuar</button>
+            </label>
+            <button type="button" id="btn-continue" class="btn btn-cta" data-next="cursos.html" disabled>Continuar</button>
         </div>
-    
     </div>
 
     <script src="auth.js"></script>
