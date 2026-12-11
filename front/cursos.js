@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const link = document.createElement("a");
     link.className = "btn btn-cta";
-    link.href = "curso.html?id=" + encodeURIComponent(c.id);
+    link.href = "disciplina.html?id=" + encodeURIComponent(c.id);
     link.textContent = "Acessar curso";
 
     card.append(texto, link);
