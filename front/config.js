@@ -32,7 +32,7 @@ const CONFIG = {
       resumo: "Fundamentos de literatura brasileira e universal, com foco em análise e interpretação de textos.",
       subtitulo: "O guia completo para dominar as leituras obrigatórias e a análise de textos.",
       professor: "a definir",
-      horas: 120,
+      horas: 100,
       aprender: [
         "Análise detalhada das obras literárias obrigatórias da UFMS, UFGD e UEMS.",
         "Contexto histórico e características de cada escola literária.",
