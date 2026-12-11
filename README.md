@@ -53,6 +53,7 @@ Ordem de carregamento: `auth.js` sempre antes de `guard.js`, `script.js` e `curs
 git clone https://github.com/felipe-almeidap/LITMAT.git
 cd LITMAT/front
 python3 -m http.server 8000
+```
 
 Acesse `http://localhost:8000/index.html`.
 

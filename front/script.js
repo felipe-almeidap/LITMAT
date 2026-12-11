@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const registerForm = document.getElementById("register-form");
   const loginForm = document.getElementById("login-form");
 
+  let pendingEmail = null;
+
   if ((registerForm || loginForm) && Auth.getSessionUser()) {
     location.replace("cursos.html");
     return;
@@ -30,6 +32,63 @@ document.addEventListener("DOMContentLoaded", () => {
   if (loginForm && new URLSearchParams(location.search).get("motivo") === "conflito") {
     showError(loginForm, CONFLICT_MSG);
   }
+
+  const showRecoveryPanel = (code, email) => {
+    const authMain = document.getElementById("auth-main");
+    const recoveryPanel = document.getElementById("recovery-panel");
+    const codeEl = document.getElementById("recovery-code");
+    const ackCheckbox = document.getElementById("recovery-ack");
+    const continueBtn = document.getElementById("btn-continue");
+
+    if (!authMain || !recoveryPanel || !codeEl || !ackCheckbox || !continueBtn) return;
+
+    pendingEmail = email;
+    codeEl.textContent = code;
+    ackCheckbox.checked = false;
+    continueBtn.disabled = true;
+
+    authMain.classList.add("hidden");
+    recoveryPanel.classList.remove("hidden");
+  };
+
+  const setupRecoveryPanel = () => {
+    const copyBtn = document.getElementById("btn-copy-code");
+    const codeEl = document.getElementById("recovery-code");
+    const ackCheckbox = document.getElementById("recovery-ack");
+    const continueBtn = document.getElementById("btn-continue");
+
+    if (!copyBtn || !codeEl || !ackCheckbox || !continueBtn) return;
+
+    copyBtn.addEventListener("click", async () => {
+      const code = codeEl.textContent?.trim();
+      if (!code) return;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = "Código copiado!";
+        setTimeout(() => {
+          copyBtn.textContent = "Copiar código";
+        }, 1500);
+      } catch {
+        copyBtn.textContent = "Copie manualmente";
+      }
+    });
+
+    ackCheckbox.addEventListener("change", () => {
+      continueBtn.disabled = !ackCheckbox.checked;
+    });
+
+    continueBtn.addEventListener("click", () => {
+      if (!ackCheckbox.checked || !pendingEmail) return;
+      if (!Auth.startSession(pendingEmail).ok) {
+        location.replace("login.html?motivo=conflito");
+        return;
+      }
+      location.href = continueBtn.dataset.next || "cursos.html";
+    });
+  };
+
+  setupRecoveryPanel();
 
   registerForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -52,8 +111,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const hash = await Auth.hashPassword(senha, salt);
       users[email] = { nome, salt, hash };
       Auth.writeUsers(users);
-      Auth.startSession(email);
-      location.href = "cursos.html";
+
+      const recoveryCode =
+        typeof Auth.makeRecovery === "function"
+          ? await Auth.makeRecovery(email)
+          : Auth.newSalt().slice(0, 12).toUpperCase();
+
+      showRecoveryPanel(recoveryCode, email);
     } catch {
       showError(registerForm, CRYPTO_ERROR);
     }

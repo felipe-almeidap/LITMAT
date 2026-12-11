@@ -19,7 +19,6 @@ const Auth = (() => {
 
   const normalizeEmail = (email) => email.trim().toLowerCase();
 
-  /* ---------- Usuários e senha ---------- */
   const readUsers = () => {
     const data = readJSON(localStorage, USERS_KEY, {});
     return data && typeof data === "object" && !Array.isArray(data) ? data : {};
@@ -30,12 +29,42 @@ const Auth = (() => {
     [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const newSalt = () => toHex(crypto.getRandomValues(new Uint8Array(16)));
 
-  // SHA-256 com salt. Exige contexto seguro (HTTPS ou localhost).
   const hashPassword = async (password, salt) => {
     if (!window.crypto?.subtle) throw new Error("NO_CRYPTO");
     const data = new TextEncoder().encode(salt + password);
     return toHex(await crypto.subtle.digest("SHA-256", data));
   };
+  
+  function normalizeRecoveryCode(code) {
+    return String(code || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "");
+  }
+
+  function formatRecoveryCode(raw) {
+    const clean = normalizeRecoveryCode(raw);
+    return clean.match(/.{1,4}/g)?.join("-") || "";
+  }
+
+  async function generateRecoveryBundle() {
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let rawcode = "";
+    for (let i = 0; i < bytes.length; i++) {
+      rawcode += alphabet[bytes[i] % alphabet.length];
+    }
+
+  const recSalt = newSalt();
+  const recHash = await hashPassword(normalizeRecoveryCode(rawcode), recSalt);
+
+  return {
+    code: formatRecoveryCode(rawcode),
+    recSalt,
+    recHash,
+  };
+}
 
   const readAttempts = () => readJSON(localStorage, ATTEMPTS_KEY, {});
 
@@ -64,7 +93,6 @@ const Auth = (() => {
     localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(all));
   };
 
-  /* ---------- Sessão (com detecção de login simultâneo) ---------- */
   const readActive = () => readJSON(localStorage, ACTIVE_KEY, {});
   const writeActive = (active) => localStorage.setItem(ACTIVE_KEY, JSON.stringify(active));
   const getSession = () => readJSON(sessionStorage, SESSION_KEY, null);
